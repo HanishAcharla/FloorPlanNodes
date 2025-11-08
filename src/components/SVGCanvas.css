@@ -1,0 +1,156 @@
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    background: #f8fafc;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.empty-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary);
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-canvas h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.empty-canvas p {
+    font-size: 14px;
+}
+
+.svg-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+}
+
+.svg-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    cursor: crosshair;
+}
+
+/* SVG Node Styles */
+.node-group {
+    cursor: move;
+    pointer-events: all !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#nodes-layer {
+    pointer-events: all !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.node-circle {
+    fill: #6366f1 !important;
+    stroke: #ffffff !important;
+    stroke-width: 3 !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    pointer-events: all !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.node-group:hover .node-circle {
+    fill: #4f46e5 !important;
+    stroke-width: 4 !important;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.node-group.selected .node-circle {
+    fill: #10b981 !important;
+    stroke-width: 4 !important;
+    filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.5));
+}
+
+.node-group.dragging .node-circle {
+    fill: #4f46e5 !important;
+    stroke-width: 5 !important;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
+    cursor: grabbing;
+}
+
+.node-group.dragging {
+    cursor: grabbing;
+}
+
+.node-label {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    fill: #ffffff !important;
+    text-anchor: middle !important;
+    dominant-baseline: central !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.node-tag-bg {
+    fill: #ffffff !important;
+    stroke: #e2e8f0 !important;
+    stroke-width: 1 !important;
+    opacity: 0.95 !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    pointer-events: none !important;
+    visibility: visible !important;
+}
+
+.node-tag {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    fill: #1e293b !important;
+    text-anchor: middle !important;
+    dominant-baseline: central !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.node-group.dragging .node-tag {
+    fill: #4f46e5 !important;
+}
+
+.node-group.dragging .node-tag-bg {
+    stroke: #4f46e5 !important;
+    stroke-width: 2 !important;
+}
+
